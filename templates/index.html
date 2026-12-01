@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <!-- HERO -->
+    <header class="hero wrap" id="home">
+    <!-- BAGIAN KIRI: TEKS -->
+    <div class="hero-content reveal">
+      <div class="hero-meta">
+        <span class="status-badge"><span class="dot"></span> Open for Internship</span>
+        <span class="meta-text mono">Based in Kuningan, Jawa Barat</span>
+      </div>
+      
+      <h1 class="hero-title">
+        <span class="hero-subtitle mono">PORTFOLIO</span>
+        <em class="serif">Refy Fadlurohman</em><span class="accent">.</span>
+      </h1>
+      
+      <div class="hero-bottom">
+        <h2 class="hero-role">Information Systems Graduate</h2>
+        <p class="hero-desc">
+          Terbuka untuk berbagai kesempatan magang dan pekerjaan di bidang teknologi. 
+          Mampu menerjemahkan logika sistem yang rumit menjadi solusi digital yang intuitif, 
+          dengan fokus pada pemecahan masalah, analisis, dan pengalaman pengguna.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#proyek">View Selected Work &darr;</a>
+          <a class="btn btn-outline" href="#kontak">Contact Me</a>
+          <a class="btn btn-outline" href="{{ url_for('static', filename='cv.pdf') }}" target="_blank">Download CV &darr;</a>
+        </div>
+      </div>
+    </div>
+    
+    <!-- BAGIAN KANAN: FOTO -->
+    <div class="hero-visual reveal">
+      <div class="image-wrapper">
+        <img src="{{ url_for('static', filename='foto.png') }}" alt="Foto {{ p.panggilan }}" onerror="this.style.display='none'">
+      </div>
+      <div class="image-caption mono">
+        S.Kom UNIKU
+      </div>
+    </div>
+  </header>
+
+  <!-- TENTANG -->
+  <section id="tentang" class="section wrap">
+    <div class="section-header reveal">
+      <span class="section-num mono">01 / About</span>
+    </div>
+    
+    <div class="about-grid">
+      <div class="about-bio reveal">
+        <h2 class="serif italic" style="font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1.5rem;">
+          "Turning complex problems into clean, functional, and human-friendly technology."
+        </h2>
+        <p>{{ p.about }}</p>
+        <div class="meta-info">
+          <div class="meta-item">
+            <span class="meta-label mono">Education</span>
+            <span class="meta-value">S1 Sistem Informasi, UNIKU</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label mono">GPA</span>
+            <span class="meta-value">3.75 / 4.00</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-skills reveal">
+        <h3 class="sub-title mono" style="margin-bottom: 1.5rem;">Core Capabilities</h3>
+        <div class="skill-list">
+          {% for s in skills %}
+          <div class="skill-item">
+            <h4>{{ s.judul }}</h4>
+            <p>{{ s.isi }}</p>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROYEK -->
+  <section id="proyek" class="section wrap">
+    <div class="section-header reveal">
+      <span class="section-num mono">02 / Selected Work</span>
+      <h2 class="section-title serif italic">Case Studies</h2>
+    </div>
+    
+    <div class="project-list">
+      {% for pr in projects %}
+      <a class="project-card reveal" href="{{ url_for('proyek', slug=pr.slug) }}">
+        <div class="project-image-wrapper">
+          <img src="{{ url_for('static', filename=pr.cover) }}" alt="Sampul {{ pr.judul }}" loading="lazy">
+        </div>
+        <div class="project-info">
+          <div class="project-meta">
+            <span class="mono">{{ pr.no }} /</span>
+            <div class="project-tags">
+              {% for t in pr.tags %}<span>{{ t }}</span>{% endfor %}
+            </div>
+          </div>
+          <h3>{{ pr.judul }}</h3>
+          <p>{{ pr.ringkas }}</p>
+          <div class="project-footer">
+            <span class="read-more">View Case Study &rarr;</span>
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- DEMO -->
+  <section id="demo" class="section wrap">
+    <div class="section-header reveal">
+      <span class="section-num mono">03 / Interactive Demo</span>
+    </div>
+    <div class="demo-container card reveal">
+      <div class="demo-grid">
+        <div class="demo-text">
+          <h3>Analisis Sentimen<br>CNN-BiLSTM</h3>
+          <p>Uji model Deep Learning yang saya buat untuk menganalisis opini publik terkait isu HAM di media sosial X.</p>
+          <a class="btn btn-primary" href="http://localhost:8501" target="_blank" rel="noopener noreferrer">
+            Launch Dashboard &nearr;
+          </a>
+        </div>
+        <div class="demo-visual">
+          <!-- Bisa diganti dengan gambar dashboard jika ada -->
+          <div class="mock-window">
+            <div class="mock-dots"><span></span><span></span><span></span></div>
+            <div class="mock-content mono">
+              <p>Input: "Salut banget sama konsistensi keluarga korban..."</p>
+              <p class="success">Result: POSITIF (94.2%)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAK -->
+  <section id="kontak" class="section wrap contact-section">
+    <div class="section-header reveal">
+      <span class="section-num mono">04 / Contact</span>
+    </div>
+    <div class="contact-content reveal">
+      <h2 class="contact-title serif">Let's build something<br>meaningful together.</h2>
+            <p class="lead">Saat ini terbuka untuk peluang magang atau posisi entry-level di bidang teknologi. Siap berkontribusi, beradaptasi cepat, dan belajar hal baru di lingkungan profesional.</p>
+      
+      <div class="email-copy-wrapper">
+        <a href="mailto:{{ p.email }}" class="email-link">{{ p.email }}</a>
+        <button class="copy-btn mono" data-email="{{ p.email }}" title="Copy Email">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+{% endblock %}

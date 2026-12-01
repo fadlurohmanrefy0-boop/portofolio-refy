@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block title %}{{ pr.judul }} | {{ p.nama }}{% endblock %}
+
+{% block content %}
+<main class="wrap detail-page">
+  <a class="back-link mono reveal" href="{{ url_for('home') }}#proyek">&larr; Back to Projects</a>
+
+  <!-- HEADER PROYEK -->
+  <header class="detail-header reveal">
+    <div class="project-tags" style="margin-bottom: 1.5rem;">
+      {% for t in pr.tags %}<span>{{ t }}</span>{% endfor %}
+    </div>
+    <h1 class="serif">{{ pr.judul }}</h1>
+    <p class="lead">{{ pr.ringkas }}</p>
+  </header>
+
+  <!-- COVER IMAGE BESAR -->
+  <div class="detail-hero reveal">
+    <img src="{{ url_for('static', filename=pr.cover) }}" alt="{{ pr.judul }}">
+  </div>
+
+  <!-- KONTEN UTAMA (2 KOLOM) -->
+  <div class="detail-body">
+    
+    <!-- SIDEBAR KIRI (INFO & STATS) -->
+    <aside class="detail-sidebar reveal">
+      <div class="sidebar-block">
+        <h4 class="mono">Project Info</h4>
+        <dl class="info-list">
+          {% for k, v in pr.info %}
+          <div class="info-item">
+            <dt>{{ k }}</dt>
+            <dd>{{ v }}</dd>
+          </div>
+          {% endfor %}
+        </dl>
+      </div>
+
+      <div class="sidebar-block">
+        <h4 class="mono">Key Metrics</h4>
+        <div class="stats-grid">
+          {% for v, l in pr.stats %}
+          <div class="stat-item">
+            <span class="stat-value">{{ v }}</span>
+            <span class="stat-label">{{ l }}</span>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </aside>
+
+    <!-- KONTEN KANAN (OVERVIEW, GALERI, PROSES) -->
+    <article class="detail-main reveal">
+      
+      <section class="content-section">
+        <h2 class="serif">Overview</h2>
+        <p class="dropcap">{{ pr.overview }}</p>
+        
+        <h3>Key Features</h3>
+        <ul class="feature-list">
+          {% for f in pr.fitur %}<li>{{ f }}</li>{% endfor %}
+        </ul>
+      </section>
+
+      <section class="content-section">
+        <h2 class="serif">Visual Gallery</h2>
+        <div class="gallery" data-lb>
+          {% for im in pr.imgs %}
+          <figure>
+            <img src="{{ url_for('static', filename=im.f) }}" alt="{{ pr.judul }}: {{ im.c }}" data-cap="{{ im.c }}" loading="lazy">
+            <figcaption>{{ im.c }}</figcaption>
+          </figure>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="content-section">
+        <h2 class="serif">The Process</h2>
+        <div class="process-grid">
+          <div class="process-step">
+            <span class="mono step-num">01 / Challenge</span>
+            <h3>Masalah</h3>
+            <p>{{ pr.tantangan }}</p>
+          </div>
+          <div class="process-step">
+            <span class="mono step-num">02 / Solution</span>
+            <h3>Pendekatan</h3>
+            <p>{{ pr.solusi }}</p>
+          </div>
+          <div class="process-step">
+            <span class="mono step-num">03 / Outcome</span>
+            <h3>Hasil</h3>
+            <p>{{ pr.hasil }}</p>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </div>
+
+  <!-- NAVIGASI BAWAH -->
+  <nav class="project-nav reveal">
+    {% if prev_p %}
+      <a href="{{ url_for('proyek', slug=prev_p.slug) }}" class="nav-prev">
+        <span class="mono">&larr; Previous Project</span>
+        <h4>{{ prev_p.judul }}</h4>
+      </a>
+    {% else %}<div></div>{% endif %}
+
+    {% if next_p %}
+      <a href="{{ url_for('proyek', slug=next_p.slug) }}" class="nav-next">
+        <span class="mono">Next Project &rarr;</span>
+        <h4>{{ next_p.judul }}</h4>
+      </a>
+    {% else %}
+      <a href="{{ url_for('home') }}#kontak" class="nav-next">
+        <span class="mono">Contact Me &rarr;</span>
+        <h4>Mari Berkolaborasi</h4>
+      </a>
+    {% endif %}
+  </nav>
+</main>
+{% endblock %}

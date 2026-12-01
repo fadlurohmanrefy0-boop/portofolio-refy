@@ -1,0 +1,64 @@
+const root = document.documentElement;
+const $ = (id) => document.getElementById(id);
+
+// Theme toggle
+try { const s = localStorage.getItem("theme"); if (s) root.dataset.theme = s; } catch (e) {}
+const tbtn = $("theme");
+const paint = () => { 
+  if (tbtn) {
+    tbtn.innerHTML = root.dataset.theme === "light" 
+      ? `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`
+      : `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+  }
+};
+paint();
+if (tbtn) {
+  tbtn.addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+    paint();
+  });
+}
+
+// Copy Email Interaction
+const copyBtn = document.querySelector(".copy-btn");
+if (copyBtn) {
+  copyBtn.addEventListener("click", async () => {
+    const email = copyBtn.dataset.email;
+    try {
+      await navigator.clipboard.writeText(email);
+      const originalHTML = copyBtn.innerHTML;
+      copyBtn.innerHTML = `<span style="color:#22c55e; font-size:0.8rem; font-weight:bold;">Copied!</span>`;
+      setTimeout(() => { copyBtn.innerHTML = originalHTML; }, 2000);
+    } catch (err) {
+      console.error("Failed to copy", err);
+    }
+  });
+}
+
+// Lightbox logic (tetap dipertahankan)
+const lb = $("lb");
+const lbImg = $("lb-img");
+const lbCap = $("lb-cap");
+
+document.querySelectorAll("[data-lb]").forEach((box) => {
+  const imgs = [...box.querySelectorAll("img")];
+  imgs.forEach((im) => {
+    im.addEventListener("click", () => {
+      if (lb && lbImg && lbCap) {
+        lbImg.src = im.src;
+        lbImg.alt = im.alt;
+        lbCap.textContent = im.dataset.cap || "";
+        lb.hidden = false;
+      }
+    });
+  });
+});
+
+if (lb) {
+  lb.querySelector(".lb-close")?.addEventListener("click", () => lb.hidden = true);
+  lb.addEventListener("click", (e) => { if (e.target === lb) lb.hidden = true; });
+}
+addEventListener("keydown", (e) => {
+  if (lb && !lb.hidden && e.key === "Escape") lb.hidden = true;
+});
